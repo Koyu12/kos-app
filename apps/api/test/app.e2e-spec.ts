@@ -23,6 +23,20 @@ describe('AppController (e2e)', () => {
       .expect('Hello World!');
   });
 
+  it('/health (GET) returns ok as JSON', () => {
+    return request(app.getHttpServer())
+      .get('/health')
+      .expect(200)
+      .expect('Content-Type', /json/)
+      .expect((res) => {
+        expect(res.body.status).toBe('ok');
+      });
+  });
+
+  it('unknown route returns 404', () => {
+    return request(app.getHttpServer()).get('/nope').expect(404);
+  });
+
   afterEach(async () => {
     await app.close();
   });
